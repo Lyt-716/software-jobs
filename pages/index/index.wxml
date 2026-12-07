@@ -1,0 +1,85 @@
+<!-- pages/index/index.wxml —— 首页（职位流） -->
+<view class="page-wrap home-page">
+
+  <view class="top-head">
+    <view class="brand-row">
+      <view class="brand">软工招聘</view>
+      <view class="brand-tip">大湾区软件岗 · 每日更新</view>
+    </view>
+    <view class="search-pill" bindtap="goSearch">
+      <image class="pill-icon" src="/images/ic-search.png" mode="aspectFit" />
+      <text class="pill-text">搜索职位 / 公司</text>
+    </view>
+    <view class="tab-row">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="name"
+        class="head-tab {{activeTab === index ? 'head-tab-on' : ''}}"
+        bindtap="onTab"
+        data-index="{{index}}"
+      >{{item.name}}</view>
+    </view>
+  </view>
+
+  <swiper
+    class="banner-swiper"
+    indicator-dots
+    indicator-color="rgba(255,255,255,0.75)"
+    indicator-active-color="#d99a00"
+    autoplay
+    circular
+    interval="4000"
+    duration="500"
+  >
+    <swiper-item wx:for="{{banners}}" wx:key="*this">
+      <image class="banner-img" src="{{item}}" mode="aspectFill" bindtap="goAllJobs" />
+    </swiper-item>
+  </swiper>
+
+  <scroll-view scroll-x class="city-bar" enable-flex>
+    <view
+      wx:for="{{cities}}"
+      wx:key="*this"
+      class="city-chip {{activeCity === item ? 'city-chip-on' : ''}}"
+      bindtap="onCity"
+      data-city="{{item}}"
+    >{{item}}</view>
+    <view class="city-chip quick-link" bindtap="goSkills">
+      <image class="chip-icon" src="/images/ic-skills.png" mode="aspectFit" /> 技能选岗
+    </view>
+    <view class="city-chip quick-link" bindtap="goGuide">
+      <image class="chip-icon" src="/images/ic-book.png" mode="aspectFit" /> 求职指南
+    </view>
+  </scroll-view>
+
+  <view class="count-line">共 {{total}} 个岗位在招</view>
+
+  <view class="job-flow">
+    <view
+      class="job-card"
+      wx:for="{{jobList}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="job-top">
+        <text class="job-title">{{item.title}}</text>
+        <text class="job-salary">{{item.salary}}</text>
+      </view>
+      <view class="job-meta">{{item.company}} · {{item.location}} · {{item.degree}}</view>
+      <view class="job-tags">
+        <text class="job-tag" wx:for="{{item.shortTags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{jobList.length === 0}}">
+      <image class="empty-icon" src="/images/ic-search.png" mode="aspectFit" />
+      <view>这个条件下暂时没有岗位</view>
+    </view>
+  </view>
+
+  <view class="more-line" bindtap="goAllJobs">
+    想按条件细找？去「找职位」 →
+  </view>
+
+</view>

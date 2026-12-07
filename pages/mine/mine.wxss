@@ -1,0 +1,90 @@
+/* pages/mine/mine.wxss —— 我的（原创浅色卡片风） */
+.mine-page { padding-top: 20rpx; }
+
+.profile-card {
+  display: flex; align-items: center;
+  margin: 0 24rpx 20rpx; padding: 32rpx;
+  background: #fff; border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(30,60,100,0.06);
+}
+.avatar {
+  width: 110rpx; height: 110rpx; border-radius: 50%;
+  background: #ccffff; margin-right: 22rpx;
+  flex-shrink: 0; display: block;
+}
+.profile-info { flex: 1; }
+.user-name { font-size: 34rpx; font-weight: 700; }
+.user-tags { margin-top: 12rpx; }
+.utag {
+  display: inline-block; font-size: 20rpx; color: var(--primary-ink);
+  background: #edf2f8; border-radius: 8rpx;
+  padding: 6rpx 14rpx; margin-right: 10rpx;
+}
+.edit-btn {
+  font-size: 24rpx; color: var(--primary-ink);
+  background: #f0f5fa; padding: 14rpx 22rpx; border-radius: 30rpx;
+}
+
+.stat-card {
+  display: flex; align-items: center;
+  margin: 0 24rpx 20rpx; padding: 28rpx 0;
+  background: #fff; border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(30,60,100,0.06);
+}
+.stat-item { flex: 1; text-align: center; }
+.stat-num { font-size: 44rpx; font-weight: 800; color: var(--primary-ink); }
+.stat-label { font-size: 22rpx; color: var(--text-sub); margin-top: 6rpx; }
+
+.grid-card {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx 0;
+  margin: 0 24rpx 20rpx; padding: 32rpx 16rpx;
+  background: #fff; border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(30,60,100,0.06);
+}
+.grid-item { display: flex; flex-direction: column; align-items: center; }
+.grid-icon {
+  width: 84rpx; height: 84rpx; border-radius: 22rpx;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18rpx; box-sizing: border-box;
+}
+.grid-icon image { width: 100%; height: 100%; }
+.grid-name { font-size: 22rpx; margin-top: 12rpx; }
+
+.list-card {
+  margin: 0 24rpx 20rpx; padding: 8rpx 28rpx;
+  background: #fff; border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(30,60,100,0.06);
+}
+.list-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28rpx 0; border-bottom: 1rpx solid var(--line);
+}
+.list-item:last-child { border-bottom: none; }
+.list-left { display: flex; align-items: center; font-size: 28rpx; }
+.list-dot { width: 32rpx; height: 32rpx; margin-right: 16rpx; }
+.list-arrow { font-size: 40rpx; color: #c4ceda; }
+
+.clear-record {
+  text-align: center; font-size: 24rpx; color: #a5b0bb;
+  padding: 30rpx 0 40rpx;
+}
+
+/* 底部：切换到招聘者 */
+.switch-role {
+  display: flex; align-items: center;
+  margin: 0 24rpx 60rpx; padding: 26rpx 28rpx;
+  background: #f7f0dd; border-radius: 20rpx;
+  box-shadow: 0 4rpx 18rpx rgba(180, 150, 20, 0.08);
+}
+.switch-icon {
+  width: 72rpx; height: 72rpx; border-radius: 20rpx;
+  background: #ffffff; color: #a87c00;
+  font-size: 30rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 20rpx;
+}
+.switch-text { flex: 1; }
+.switch-title { font-size: 30rpx; font-weight: 700; color: #6b5300; }
+.switch-sub { font-size: 22rpx; color: #a2872c; margin-top: 6rpx; }
+.switch-arrow { font-size: 44rpx; color: #c9a82e; }

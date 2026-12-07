@@ -1,0 +1,28 @@
+<view class="r-page">
+  <view class="r-head">
+    <view class="r-brand">职位管理</view>
+    <view class="r-subtitle">共 {{jobs.length}} 个职位 · 招聘中 {{ons}} 个</view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-btn" bindtap="goPublish">+ 发布新职位</view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <view class="r-job" wx:for="{{jobs}}" wx:key="id">
+        <view class="r-job-top">
+          <view class="r-title">{{item.title}}</view>
+          <view class="r-tag">{{item.status}}</view>
+        </view>
+        <view class="r-desc">{{item.company}} · {{item.category}} · {{item.city}} · {{item.salary}}</view>
+        <view class="r-desc" wx:if="{{item.skillText}}">技能：{{item.skillText}}</view>
+        <view class="r-job-actions">
+          <view class="r-mini" bindtap="toggleStatus" data-id="{{item.id}}">{{item.status === '招聘中' ? '暂停' : '上线'}}</view>
+          <view class="r-mini" bindtap="removeJob" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+<include src="../../pages/rnav.wxml" />

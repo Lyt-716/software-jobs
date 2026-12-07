@@ -1,0 +1,158 @@
+/* pages/messages/messages.wxss —— 消息样式 */
+.msg-page { padding-top: 0; }
+.msg-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 36rpx 28rpx 24rpx;
+}
+.msg-title { font-size: 40rpx; font-weight: 800; }
+
+/* 右下角可拖动悬浮云朵入口：云帮帮 */
+.cloud-fab {
+  position: fixed;
+  z-index: 30;
+  width: 220rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cloud-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 2rpx solid #bfe9e9;
+  border-radius: 28rpx;
+  padding: 14rpx 22rpx;
+  font-size: 22rpx;
+  color: #256e78;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+  white-space: nowrap;
+  animation: bubbleBob 3s ease-in-out infinite;
+}
+.cloud-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14rpx;
+  right: 34rpx;
+  border-width: 14rpx 12rpx 0 12rpx;
+  border-style: solid;
+  border-color: #bfe9e9 transparent transparent transparent;
+}
+.cloud-fab-img {
+  width: 128rpx;
+  height: 118rpx;
+  transform-origin: 50% 85%;
+  animation: cloudWiggle 1.8s ease-in-out infinite;
+}
+
+/* 云朵可爱地左右扭动 */
+@keyframes cloudWiggle {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+/* 气泡轻轻上下浮动 */
+@keyframes bubbleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6rpx); }
+}
+
+/* 沟通列表头像 */
+.chat-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background: #e8f0f8;
+}
+
+.tabs {
+  display: flex; padding: 0 28rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.tab {
+  flex: 1; text-align: center; font-size: 28rpx;
+  color: var(--text-sub); padding: 20rpx 0;
+  border-bottom: 4rpx solid transparent;
+}
+.tab.active {
+  color: var(--accent-deep); font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+.notice {
+  display: flex; align-items: flex-start;
+  margin: 20rpx 24rpx; padding: 28rpx;
+  background: #fff; border-radius: 18rpx;
+  box-shadow: 0 4rpx 14rpx rgba(30,60,100,0.04);
+}
+.notice-icon {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: #e8f0f8; padding: 14rpx; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; margin-right: 20rpx;
+}
+.chat-icon, .sys-icon { font-size: 32rpx; }
+.notice-body { flex: 1; }
+/* 可点进去的条目右侧有个小箭头，明确告诉用户"能点" */
+.notice-arrow {
+  align-self: center; margin-left: 12rpx;
+  font-size: 34rpx; line-height: 1;
+  color: #c3ccd8; font-weight: 400;
+}
+.notice-title { font-size: 28rpx; font-weight: 700; }
+.notice-desc { font-size: 24rpx; color: #5f7183; margin-top: 8rpx; }
+.notice-time { font-size: 22rpx; color: var(--text-sub); margin-top: 12rpx; }
+
+/* ===== 通知红点 & 「新」标签 ===== */
+.tab { position: relative; }
+.tab-dot {
+  display: inline-block; min-width: 26rpx; height: 26rpx;
+  line-height: 26rpx; text-align: center;
+  background: #e85d5d; color: #fff;
+  font-size: 18rpx; font-weight: 700;
+  border-radius: 13rpx; padding: 0 6rpx; margin-left: 6rpx;
+  vertical-align: top;
+}
+.notice-new {
+  display: inline-block; font-size: 18rpx; font-weight: 700;
+  color: #fff; background: #e85d5d;
+  border-radius: 8rpx; padding: 2rpx 10rpx; margin-left: 10rpx;
+  vertical-align: middle;
+}
+
+/* 沟通列表的未读条数 */
+.chat-unread {
+  display: inline-block; min-width: 30rpx; height: 30rpx; line-height: 30rpx;
+  margin-left: 12rpx; padding: 0 8rpx; box-sizing: border-box;
+  background: #ff4d4f; color: #ffffff;
+  font-size: 19rpx; font-weight: 700; text-align: center;
+  border-radius: 15rpx;
+}
+
+/* ===== 沟通列表：左滑删除 ===== */
+.swipe-item {
+  position: relative;
+  margin: 0 24rpx;
+  border-radius: 18rpx;
+  overflow: hidden;
+}
+.swipe-inner {
+  position: relative;
+  transition: transform 0.22s ease;
+  will-change: transform;
+}
+/* 滑开后卡片自身不要再叠一层外边距+圆角，交给外层容器统一裁 */
+.swipe-item .swipe-card {
+  margin: 20rpx 0;
+  position: relative;
+  z-index: 2;
+}
+.swipe-del {
+  position: absolute;
+  top: 20rpx; right: 0; bottom: 20rpx;
+  width: 150rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: #e85d5d; color: #ffffff;
+  font-size: 28rpx; font-weight: 600;
+  border-radius: 0 18rpx 18rpx 0;
+  z-index: 1;
+}

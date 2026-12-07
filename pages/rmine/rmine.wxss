@@ -1,0 +1,60 @@
+/* 招聘者「我的」——自包含样式，不依赖公共文件，避免体验版上传漏文件导致白屏 */
+.r-page {
+  min-height: 100vh;
+  background: #f8fbff;
+  padding-bottom: 160rpx;
+  --rmain: #ccffff;
+  --rsub: #b89a00;
+  --rink: #b89a00;
+}
+.r-head {
+  background: var(--rmain);
+  padding: 36rpx 28rpx 30rpx;
+  border-radius: 0 0 36rpx 36rpx;
+}
+.r-brand { font-size: 38rpx; font-weight: 700; color: #1f5a66; }
+.r-subtitle { font-size: 23rpx; color: #4d818b; margin-top: 8rpx; }
+.r-section { margin: 28rpx 24rpx 0; }
+.r-card {
+  background: #ffffff; border-radius: 20rpx; padding: 26rpx;
+  box-shadow: 0 4rpx 18rpx rgba(60, 50, 110, 0.05);
+}
+.r-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22rpx 0; border-bottom: 1rpx solid #eef1f5;
+}
+.r-row:last-child { border-bottom: none; }
+.r-tag {
+  display: inline-block; font-size: 20rpx; font-weight: 600; color: #ffffff;
+  background: var(--rsub); border-radius: 8rpx; padding: 6rpx 14rpx;
+}
+.r-title { font-size: 28rpx; font-weight: 600; color: #2c3542; }
+.r-title.big { font-size: 32rpx; font-weight: 700; margin-bottom: 6rpx; }
+.r-desc { font-size: 22rpx; color: #8a97a5; margin-top: 6rpx; }
+.r-avatar { width: 64rpx; height: 64rpx; border-radius: 50%; margin-right: 18rpx; flex-shrink: 0; }
+.r-avatar.big { width: 96rpx; height: 96rpx; }
+.r-person-info { flex: 1; min-width: 0; }
+.r-person-top { display: flex; align-items: center; }
+.switch-back {
+  display: flex; align-items: center; gap: 18rpx;
+  background: #f7f0dd; border-radius: 20rpx; padding: 24rpx 26rpx;
+}
+.switch-back-icon {
+  width: 68rpx; height: 68rpx; border-radius: 18rpx; background: #ffffff;
+  color: #a87c00; font-size: 28rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.switch-back-title { font-size: 28rpx; font-weight: 700; color: #6b5300; }
+.switch-back .r-tag { margin-left: auto; }
+.r-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; background: #ffffff;
+  border-top: 1rpx solid #eef1f5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.r-nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 14rpx 0 10rpx; font-size: 20rpx; color: #98a2ae;
+}
+.r-nav-item image { width: 44rpx; height: 44rpx; margin-bottom: 6rpx; }
+.r-nav-item.on { color: #b89a00; font-weight: 700; }

@@ -1,0 +1,49 @@
+<!-- pages/detail/detail.wxml —— 职位详情 -->
+<view class="page-wrap detail-page" wx:if="{{job}}">
+
+  <view class="top-badge">{{job.category}} · 在招</view>
+
+  <view class="card detail-card">
+    <view class="title-row">
+      <view class="job-title">{{job.title}}</view>
+      <view class="salary">{{job.salary}}</view>
+    </view>
+    <view class="job-meta">{{job.location}} · {{job.degree}} · {{job.category}}</view>
+    <view class="job-sub">{{job.intro}}</view>
+    <view class="job-tags">
+      <text class="tag" wx:for="{{job.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="company-row" bindtap="onCompany">
+      <image class="company-logo" src="{{job.logo}}" mode="aspectFill" />
+      <view class="company-info">
+        <view class="company-name">{{job.company}}</view>
+        <view class="company-full">{{job.companyFull}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="info-box">
+    <view class="info-title">岗位信息</view>
+    <view class="info-text">招聘方向：{{job.direction}}</view>
+    <view class="info-text">浏览量：{{job.viewCount}} 次</view>
+    <view class="info-text">更新时间：{{job.checked}} · 截止：{{job.deadline}}</view>
+  </view>
+
+  <view class="card">
+    <view class="block-title">工作职责</view>
+    <view class="block-text">{{job.responsibility}}</view>
+    <view class="block-title" style="margin-top:36rpx">任职要求</view>
+    <view class="block-text">{{job.requirement}}</view>
+    <view class="hint" style="margin-top:20rpx">岗位信息由企业发布，最终以 HR 沟通结果为准</view>
+  </view>
+
+  <view class="footer-space"></view>
+  <view class="bottom-bar">
+    <view class="fav-btn" bindtap="toggleFav">
+      <image class="fav-icon" src="{{isFaved ? '/images/ic-heart.png' : '/images/ic-heart-gray.png'}}" mode="widthFix" />
+      <view class="fav-text">{{isFaved ? '已收藏' : '收藏'}}</view>
+    </view>
+    <view class="apply-btn" bindtap="apply">{{hasApplied ? '继续沟通 ›' : '投递简历'}}</view>
+  </view>
+</view>

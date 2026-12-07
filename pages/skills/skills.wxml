@@ -1,0 +1,86 @@
+<!-- pages/skills/skills.wxml —— 技能选岗（问卷式） -->
+<view class="page-wrap quiz-page">
+
+  <view class="quiz-head">
+    <view class="quiz-title">技能选岗</view>
+    <view class="quiz-sub">回答 3 个小问题，帮你找到合适的岗位</view>
+    <view class="progress-bar">
+      <view class="progress-seg {{step >= 1 ? 'seg-on' : ''}}"></view>
+      <view class="progress-seg {{step >= 2 ? 'seg-on' : ''}}"></view>
+      <view class="progress-seg {{step >= 3 ? 'seg-on' : ''}}"></view>
+    </view>
+    <view class="progress-text">第 {{step}} / 3 题 · {{currentStepName}}</view>
+  </view>
+
+  <view class="quiz-card">
+    <!-- 第 1 题 -->
+    <view wx:if="{{step === 1}}">
+      <view class="q-no">QUESTION 01</view>
+      <view class="q-title">你想往哪个方向发展？</view>
+      <view class="q-hint">选一个最想做的，后面还能改</view>
+      <view class="dir-grid">
+        <view
+          class="dir-card {{selectedDir === item.name ? 'selected' : ''}}"
+          wx:for="{{directions}}" wx:key="name"
+          bindtap="selectDir" data-name="{{item.name}}"
+        >
+          <image class="dir-icon" src="{{item.icon}}" mode="aspectFit" />
+          <view class="dir-info">
+            <view class="dir-name">{{item.name}}</view>
+            <view class="dir-count">{{item.count}} 个在招岗位</view>
+          </view>
+          <view class="check-dot {{selectedDir === item.name ? 'dot-on' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第 2 题 -->
+    <view wx:if="{{step === 2}}">
+      <view class="q-no">QUESTION 02</view>
+      <view class="q-title">你熟悉哪项技术栈？</view>
+      <view class="q-hint">方向：{{selectedDir}} · 选一个最拿手的</view>
+      <view class="skill-list">
+        <view class="skill-opt {{selectedSkill === '' ? 'selected' : ''}}" bindtap="selectSkill" data-skill="">全部（不限技能）</view>
+        <view
+          class="skill-opt {{selectedSkill === item ? 'selected' : ''}}"
+          wx:for="{{skillOptions}}" wx:key="*this"
+          bindtap="selectSkill" data-skill="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 第 3 题 -->
+    <view wx:if="{{step === 3}}">
+      <view class="q-no">QUESTION 03</view>
+      <view class="q-title">你的学历是？</view>
+      <view class="q-hint">会用来筛掉要求不符的岗位</view>
+      <view class="degree-list">
+        <view
+          class="degree-opt {{degree === item ? 'selected' : ''}}"
+          wx:for="{{degrees}}" wx:key="*this"
+          bindtap="selectDegree" data-degree="{{item}}"
+        >{{item}}</view>
+      </view>
+      <view class="q-hint extra-hint">还有想找的关键词吗？（选填）</view>
+      <input class="keyword-input" placeholder="例如：广州、实习、鸿蒙" value="{{keyword}}" bindinput="onInput" />
+    </view>
+
+    <!-- 你的选择摘要 -->
+    <view class="answer-summary">
+      <view class="summary-item" wx:if="{{selectedDir}}">方向 · {{selectedDir}}</view>
+      <view class="summary-item" wx:if="{{selectedSkill}}">技能 · {{selectedSkill}}</view>
+      <view class="summary-item" wx:if="{{degree && degree !== '不限'}}">学历 · {{degree}}</view>
+      <view class="summary-empty" wx:if="{{!selectedDir && !selectedSkill && !degree}}">还没选择，从上面开始吧</view>
+    </view>
+  </view>
+
+  <!-- 底部操作：上一步 / 下一步 / 查看匹配岗位 -->
+  <view class="quiz-actions">
+    <view class="prev-btn {{step === 1 ? 'disabled' : ''}}" bindtap="prev">上一步</view>
+    <view class="next-btn {{canNext || step === 3 ? '' : 'disabled'}}" bindtap="next">
+      {{step === 3 ? '查看匹配岗位 →' : '下一步 →'}}
+    </view>
+  </view>
+  <view class="reset-link" bindtap="reset">重新填写</view>
+
+</view>

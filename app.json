@@ -1,0 +1,66 @@
+{
+  "cloud": true,
+  "pages": [
+    "pages/index/index",
+    "pages/jobs/jobs",
+    "pages/skills/skills",
+    "pages/messages/messages",
+    "pages/mine/mine",
+    "pages/detail/detail",
+    "pages/ai/ai",
+    "pages/content/content",
+    "pages/rhome/rhome",
+    "pages/rjobs/rjobs",
+    "pages/rtalent/rtalent",
+    "pages/rmsg/rmsg",
+    "pages/rmine/rmine",
+    "pages/rpublish/rpublish"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ccffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "软工招聘",
+    "backgroundColor": "#f6f8fb",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#98a2ae",
+    "selectedColor": "#b89a00",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/jobs/jobs",
+        "text": "找职位",
+        "iconPath": "images/tab-jobs.png",
+        "selectedIconPath": "images/tab-jobs-active.png"
+      },
+      {
+        "pagePath": "pages/skills/skills",
+        "text": "技能选岗",
+        "iconPath": "images/tab-skills.png",
+        "selectedIconPath": "images/tab-skills-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "images/tab-msg.png",
+        "selectedIconPath": "images/tab-msg-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

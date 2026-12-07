@@ -1,0 +1,58 @@
+<view class="r-page">
+  <view class="r-head">
+    <view class="r-brand">招聘者中心</view>
+    <view class="r-subtitle">企业账号 · 星河科技</view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <view class="r-person-top">
+        <image class="r-avatar big" src="/images/avatar-recruiter.png" mode="aspectFill" />
+        <view class="r-person-info">
+          <view class="r-title big">招聘者账号</view>
+          <view class="r-desc">企业招聘 · 可发布职位、管理投递</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <view class="r-row" bindtap="goRPage" data-page="jobs"><view>职位管理</view><view class="r-tag">›</view></view>
+      <view class="r-row" bindtap="goRPage" data-page="talent"><view>人才库</view><view class="r-tag">›</view></view>
+      <view class="r-row" bindtap="goRPage" data-page="msg"><view>消息中心</view><view class="r-tag">›</view></view>
+      <view class="r-row" bindtap="showAbout"><view>关于招聘者中心</view><view class="r-tag">›</view></view>
+      <view class="r-row" bindtap="clearTestData"><view class="danger">清空测试数据</view><view class="r-tag">›</view></view>
+    </view>
+  </view>
+
+  <view class="r-section">
+    <view class="switch-back" bindtap="switchBack">
+      <view class="switch-back-icon">换</view>
+      <view>
+        <view class="switch-back-title">切换回求职者</view>
+        <view class="r-desc">回到软工招聘，继续找工作</view>
+      </view>
+      <view class="r-tag">›</view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部导航内联（不用 include，避免体验版上传漏文件导致白屏） -->
+<view class="r-nav">
+  <view class="r-nav-item" bindtap="goRPage" data-page="home">
+    <image src="/images/tab-home.png" mode="aspectFit" /><text>工作台</text>
+  </view>
+  <view class="r-nav-item" bindtap="goRPage" data-page="jobs">
+    <image src="/images/tab-jobs.png" mode="aspectFit" /><text>职位</text>
+  </view>
+  <view class="r-nav-item" bindtap="goRPage" data-page="talent">
+    <image src="/images/tab-skills.png" mode="aspectFit" /><text>人才</text>
+  </view>
+  <view class="r-nav-item" bindtap="goRPage" data-page="msg">
+    <image src="/images/tab-msg.png" mode="aspectFit" /><text>消息</text>
+  </view>
+  <view class="r-nav-item on">
+    <image src="/images/rnav-tab-mine.png" mode="aspectFit" /><text>我的</text>
+  </view>
+</view>

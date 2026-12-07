@@ -1,0 +1,48 @@
+<view class="r-page">
+  <view class="r-head">
+    <view class="r-brand">招聘者工作台</view>
+    <view class="r-subtitle">企业招聘账号 · 今天也要招到对的人</view>
+  </view>
+
+  <view class="r-stats">
+    <view class="r-stat" bindtap="tapStat" data-page="jobs" hover-class="r-stat-tap"><view class="r-stat-num">{{jobs.length}}</view><view class="r-stat-label">在招职位</view></view>
+    <view class="r-stat" bindtap="tapStat" data-page="talent" hover-class="r-stat-tap"><view class="r-stat-num">{{recv}}</view><view class="r-stat-label">收到简历</view></view>
+    <view class="r-stat" bindtap="tapStat" data-page="msg" hover-class="r-stat-tap"><view class="r-stat-num">0</view><view class="r-stat-label">待沟通</view></view>
+    <view class="r-stat" bindtap="tapStat" data-page="msg" hover-class="r-stat-tap"><view class="r-stat-num">0</view><view class="r-stat-label">面试安排</view></view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <view class="r-row" bindtap="goRPage" data-page="jobs">
+        <view><view class="r-title">职位管理</view><view class="r-desc">发布、上下架你的职位</view></view>
+        <view class="r-tag">进入 →</view>
+      </view>
+      <view class="r-row" bindtap="goRPage" data-page="talent">
+        <view><view class="r-title">人才库</view><view class="r-desc">查看简历、邀约面试</view></view>
+        <view class="r-tag">进入 →</view>
+      </view>
+      <view class="r-row" bindtap="goRPage" data-page="msg">
+        <view><view class="r-title">沟通消息</view><view class="r-desc">和候选人保持联系</view></view>
+        <view class="r-tag">进入 →</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <view class="r-title big">最新投递动态</view>
+      <view class="r-row" wx:for="{{latestApps}}" wx:key="index" bindtap="goRPage" data-page="talent">
+        <view style="flex:1">
+          <view class="r-title">{{item.title}}</view>
+          <view class="r-desc">{{item.timeStr}}{{item.company ? ' · ' + item.company : ''}}</view>
+        </view>
+        <view class="r-tag">{{item.status}}</view>
+      </view>
+      <view class="empty-r" wx:if="{{latestApps.length === 0}}">
+        <view class="r-desc">还没有收到投递，去发布职位试试吧</view>
+      </view>
+      <view class="r-desc" style="margin-top:16rpx;color:#b89a00;font-weight:600" bindtap="goRPage" data-page="talent">查看全部投递 → 进入人才库</view>
+    </view>
+  </view>
+</view>
+<include src="../../pages/rnav.wxml" />

@@ -1,0 +1,368 @@
+<!-- pages/content/content.wxml —— 通用内容页（承接各入口） -->
+<view class="page-wrap content-page">
+
+  <!-- 列表类：已投递 / 已收藏 / 浏览 -->
+  <block wx:if="{{type === 'list'}}">
+    <view class="list-head">{{listTitle}}</view>
+    <view class="job-mini" wx:for="{{listJobs}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="mini-title">{{item.title}}</view>
+      <view class="mini-meta">{{item.company}} · {{item.location}} · {{item.salary}}</view>
+      <view class="apply-status" wx:if="{{showStatus}}">
+        <text class="status-dot"></text>{{item.applyStatus || '已投递'}}
+      </view>
+      <view class="mini-arrow">›</view>
+    </view>
+    <view class="empty" wx:if="{{listJobs.length === 0}}">
+      <image class="empty-icon" src="/images/ic-clipboard.png" mode="widthFix" />
+      <view>这里还没有记录</view>
+      <view class="hint" style="margin-top:12rpx">去详情页投递或收藏试试</view>
+    </view>
+  </block>
+
+  <!-- 聊天页：微信风格全屏聊天界面 -->
+  <block wx:if="{{type === 'chat'}}">
+    <view class="chat-page">
+      <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{scrollInto}}" scroll-with-animation
+                   bindscroll="onChatScroll">
+        <view class="chat-time">{{chatMsgs[0].time}}</view>
+        <view
+          wx:for="{{chatMsgs}}"
+          wx:key="index"
+          id="msg-{{index}}"
+          class="msg-row {{item.me ? 'msg-me' : ''}}"
+        >
+          <!-- 对方头像：只有对方消息才显示，自己的消息靠右（更像真实 IM） -->
+          <image wx:if="{{!item.me}}" class="msg-avatar" src="{{chatAvatar}}" mode="aspectFill" />
+          <!-- 简历卡片消息 -->
+          <view wx:if="{{item.type === 'resume'}}" class="msg-resume-card">
+            <view class="rc-top">
+              <image class="rc-avatar" src="/images/avatar-me.png" mode="aspectFill" />
+              <view>
+                <view class="rc-name">{{item.resume.name}}</view>
+                <view class="rc-base">{{item.resume.base}}</view>
+              </view>
+            </view>
+            <view class="rc-line">🎓 {{item.resume.school}} · {{item.resume.major}}</view>
+            <view class="rc-line">📞 {{item.resume.phone}} · ✉️ {{item.resume.email}}</view>
+            <view class="rc-line">🎯 求职意向：{{item.resume.expect}}</view>
+            <view class="rc-sec">技能</view>
+            <view class="rc-tags"><text class="rc-tag" wx:for="{{item.resume.skills}}" wx:for-item="sk" wx:key="*this">{{sk}}</text></view>
+            <view class="rc-sec">证书</view>
+            <view class="rc-line" wx:for="{{item.resume.certs}}" wx:for-item="ct" wx:key="*this">✅ {{ct}}</view>
+            <view class="rc-sec">项目经历</view>
+            <view class="rc-proj" wx:for="{{item.resume.projects}}" wx:for-item="pj" wx:key="name">
+              <view class="rc-proj-name">{{pj.name}}</view>
+              <view class="rc-proj-desc">{{pj.desc}}</view>
+            </view>
+            <view class="rc-sec">个人介绍</view>
+            <view class="rc-line">{{item.resume.intro}}</view>
+            <view class="rc-foot">📎 完整简历（一键发送）</view>
+          </view>
+          <!-- 面试邀约卡片消息 -->
+          <view wx:elif="{{item.type === 'invite'}}" class="msg-invite-card">
+            <view class="ivc-head">📅 面试邀约</view>
+            <view class="ivc-job">{{item.invite.job}}</view>
+            <view class="ivc-row"><text class="ivc-k">公司</text>{{item.invite.company}}</view>
+            <view class="ivc-row"><text class="ivc-k">时间</text>{{item.invite.date}}</view>
+            <view class="ivc-row"><text class="ivc-k">地点</text>{{item.invite.place}}</view>
+            <view class="ivc-foot">人力部门已发出 · 请准时参加</view>
+          </view>
+          <!-- 老版本的「系统通知」灰条：不再渲染（状态改为底部一行小字） -->
+          <!-- 普通文本消息 -->
+          <text wx:else class="msg-bubble">{{item.text}}</text>
+        </view>
+        <!-- 简历状态小字：贴在对话最底部，极淡，不抢视线 -->
+        <view class="status-line" wx:if="{{statusLine}}">{{statusLine}}</view>
+        <view class="chat-bottom-space"></view>
+      </scroll-view>
+      <view class="chat-bar">
+        <view class="chat-bar-resume" wx:if="{{chatRole === 'seeker'}}" bindtap="sendResume">简历</view>
+        <view class="chat-bar-invite" wx:if="{{chatRole === 'recruiter'}}" bindtap="inviteInterview">邀约</view>
+        <input class="chat-bar-input" placeholder="输入消息…" value="{{chatInput}}" bindinput="onChatInput" bindconfirm="sendChat" confirm-type="send" />
+        <view class="chat-bar-send" bindtap="sendChat">发送</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 其他内容页 -->
+  <block wx:else>
+    <view class="content-hero">
+      <block wx:if="{{type === 'company'}}">
+        <image class="co-avatar" src="{{companyLogo}}" mode="aspectFill" />
+      </block>
+      <image wx:else class="content-icon" src="{{icon}}" mode="widthFix" />
+      <view class="content-title">{{title}}</view>
+      <view class="content-sub">{{subtitle}}</view>
+    </view>
+
+    <view class="content-card" wx:if="{{paragraphs.length}}">
+      <view class="para" wx:for="{{paragraphs}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 面试安排：从投递状态实时算出的日程 -->
+    <block wx:if="{{type === 'interview'}}">
+      <view class="iv-sum" wx:if="{{ivList.length}}">
+        <view class="iv-sum-num">{{ivUpcoming}}</view>
+        <view class="iv-sum-label">场面试安排</view>
+      </view>
+
+      <view class="iv-card" wx:for="{{ivList}}" wx:key="id">
+        <view class="iv-top">
+          <view class="iv-date">{{item.date}}</view>
+          <view class="iv-status">{{item.status}}</view>
+        </view>
+        <view class="iv-title">{{item.title}}</view>
+        <view class="iv-row"><text class="iv-k">公司</text><text class="iv-v">{{item.company}}</text></view>
+        <view class="iv-row"><text class="iv-k">时间</text><text class="iv-v">{{item.time}} 开始</text></view>
+        <view class="iv-row"><text class="iv-k">地点</text><text class="iv-v">{{item.place}}</text></view>
+        <view class="iv-row"><text class="iv-k">说明</text><text class="iv-v">{{item.note}}</text></view>
+      </view>
+
+      <view class="empty" wx:if="{{ivList.length === 0}}">
+        <image class="empty-icon" src="/images/ic-calendar.png" mode="widthFix" />
+        <view>暂无面试安排</view>
+        <view class="hint" style="margin-top:12rpx">投递简历后，HR 在「人才库」把状态推进到「邀约面试」，这里就会出现日程</view>
+      </view>
+
+      <view class="iv-tip" wx:if="{{ivList.length === 0}}">
+        <view class="iv-tip-title">怎么让面试安排出现？</view>
+        <view class="iv-tip-step">① 首页选岗位 → 投递简历</view>
+        <view class="iv-tip-step">② 切到招聘者 → 人才 → 点该投递记录</view>
+        <view class="iv-tip-step">③ 状态改为「邀约面试」→ 回到这里</view>
+      </view>
+    </block>
+
+    <!-- 个人介绍页专用：可编辑（招聘者在简历详情最后一栏看到的就是这段） -->
+    <view class="content-card" wx:if="{{type === 'intro'}}">
+      <view class="card-title">我的个人介绍</view>
+      <textarea class="resume-box" placeholder="用几句话介绍自己：专业方向、会什么、性格特点、可实习时长…" value="{{introText}}" bindinput="onIntroInput" maxlength="-1" />
+      <view class="save-btn" bindtap="saveIntro">保存介绍</view>
+      <view class="hint-small">招聘者查看你的简历详情时，这段介绍会展示在最后一栏。</view>
+    </view>
+
+    <!-- 完整简历编辑页专用：基本信息/教育/意向/技能/证书/项目经历 全部可改 -->
+    <block wx:if="{{type === 'resumeEdit'}}">
+      <view class="content-card">
+        <view class="card-title">基本信息</view>
+        <view class="rf-row"><text class="rf-label">姓名</text><input class="rf-input" value="{{rf.name}}" bindinput="onRfInput" data-key="name" /></view>
+        <view class="rf-row"><text class="rf-label">年龄</text><input class="rf-input" type="number" value="{{rf.age}}" bindinput="onRfInput" data-key="age" /></view>
+        <view class="rf-row"><text class="rf-label">性别</text><input class="rf-input" value="{{rf.gender}}" bindinput="onRfInput" data-key="gender" /></view>
+        <view class="rf-row"><text class="rf-label">电话</text><input class="rf-input" value="{{rf.phone}}" bindinput="onRfInput" data-key="phone" /></view>
+        <view class="rf-row"><text class="rf-label">邮箱</text><input class="rf-input" value="{{rf.email}}" bindinput="onRfInput" data-key="email" /></view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">教育背景</view>
+        <view class="rf-row"><text class="rf-label">学校</text><input class="rf-input" value="{{rf.school}}" bindinput="onRfInput" data-key="school" /></view>
+        <view class="rf-row"><text class="rf-label">专业</text><input class="rf-input" value="{{rf.major}}" bindinput="onRfInput" data-key="major" /></view>
+        <view class="rf-row"><text class="rf-label">毕业</text><input class="rf-input" value="{{rf.gradYear}}" bindinput="onRfInput" data-key="gradYear" /></view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">求职意向</view>
+        <view class="rf-row"><text class="rf-label">意向</text><input class="rf-input" placeholder="如：功能测试 · 广州 / 深圳" value="{{rf.expect}}" bindinput="onRfInput" data-key="expect" /></view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">技能标签</view>
+        <textarea class="resume-box slim" placeholder="用空格分开，如：功能测试 Postman MySQL" value="{{rfSkills}}" bindinput="onRfSkills" maxlength="-1" auto-height />
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">技能证书（点 × 删除）</view>
+        <view class="cert-item" wx:for="{{certs}}" wx:key="name">
+          <text class="cert-emoji">{{item.icon}}</text>
+          <text class="cert-name">{{item.name}} —— {{item.status}}</text>
+          <text class="cert-del" bindtap="delCert" data-index="{{index}}">×</text>
+        </view>
+        <view class="row-flex">
+          <input class="chat-input" placeholder="输入新证书，如：软考中级（备考）" value="{{certInput}}" bindinput="onCertInput" confirm-type="done" bindconfirm="addCert" />
+          <view class="chat-send" bindtap="addCert">添加</view>
+        </view>
+        <view class="hint-small">名称里带"备考"两个字会自动标成 📌 备考中</view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">项目经历（可增删）</view>
+        <view class="rf-proj" wx:for="{{rfProjects}}" wx:key="_k">
+          <view class="row-flex">
+            <input class="chat-input" placeholder="项目名称" value="{{item.name}}" bindinput="onProjName" data-index="{{index}}" />
+            <text class="cert-del" bindtap="delProject" data-index="{{index}}">×</text>
+          </view>
+          <textarea class="resume-box slim" placeholder="项目描述：做了什么 + 用了什么 + 结果如何" value="{{item.desc}}" bindinput="onProjDesc" data-index="{{index}}" maxlength="-1" auto-height />
+        </view>
+        <view class="add-proj-btn" bindtap="addProject">+ 添加一段项目经历</view>
+      </view>
+
+      <view class="content-card">
+        <view class="save-btn" bindtap="saveResumeFull">保存简历</view>
+        <view class="hint-small">保存后，聊天里点「简历」一键发送的就是这份内容，末尾会自动附上你在「个人介绍」里写的文字。</view>
+      </view>
+    </block>
+
+    <!-- 证书页专用：可增删 -->
+    <view class="content-card" wx:if="{{type === 'cert'}}">
+      <view class="card-title">我的证书（点 × 删除）</view>
+      <view class="cert-item" wx:for="{{certs}}" wx:key="name">
+        <text class="cert-emoji">{{item.icon}}</text>
+        <text class="cert-name">{{item.name}} —— {{item.status}}</text>
+        <text class="cert-del" bindtap="delCert" data-index="{{index}}">×</text>
+      </view>
+      <view class="row-flex">
+        <input class="chat-input" placeholder="输入新证书，如：软考中级（备考）" value="{{certInput}}" bindinput="onCertInput" confirm-type="done" bindconfirm="addCert" />
+        <view class="chat-send" bindtap="addCert">添加</view>
+      </view>
+      <view class="hint-small">名称里带"备考"两个字会自动标成 📌 备考中</view>
+    </view>
+
+    <!-- 岗位订阅页专用：选方向 + 选城市 -->
+    <view class="content-card" wx:if="{{type === 'subscribe'}}">
+      <view class="card-title">① 想订阅哪类岗位？</view>
+      <view class="chip-row">
+        <view class="chip {{item.on ? 'chip-on' : ''}}" wx:for="{{cats}}" wx:key="v" bindtap="toggleCat" data-v="{{item.v}}">{{item.v}}</view>
+      </view>
+      <view class="card-title">② 想看哪些城市？</view>
+      <view class="chip-row">
+        <view class="chip {{item.on ? 'chip-on' : ''}}" wx:for="{{cities}}" wx:key="v" bindtap="toggleCity" data-v="{{item.v}}">{{item.v}}</view>
+      </view>
+      <view class="save-btn" bindtap="saveSubscribe">保存订阅</view>
+      <view class="hint-small" wx:if="{{subed}}">✅ 订阅已保存，有新岗位会第一时间推送到消息里</view>
+    </view>
+
+    <!-- 简历详情页（招聘者查看） -->
+    <block wx:if="{{type === 'resumeView'}}">
+      <view class="content-hero">
+        <image class="rv-avatar" src="/images/avatar-me.png" mode="aspectFill" />
+        <view class="content-title">软件工程求职者</view>
+        <view class="content-sub">广东工商职业技术大学 · 软件工程技术 · 2027 届本科</view>
+      </view>
+
+      <view class="content-card" wx:if="{{rvAppLines.length}}">
+        <view class="card-title">投递岗位</view>
+        <view class="para" wx:for="{{rvAppLines}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <!-- 处理进度：招聘者在这里也能推进状态，改完求职者立刻收到通知 -->
+      <view class="content-card" wx:if="{{rvCanEdit}}">
+        <view class="card-title">处理进度</view>
+        <view class="rv-status-row">
+          <view class="rv-status {{rvStatus === item ? 'on' : ''}}" wx:for="{{rvStatusList}}" wx:key="*this"
+                data-status="{{item}}" bindtap="setRvStatus">{{item}}</view>
+        </view>
+        <view class="hint-small">点一下即可切换，求职者会在消息里实时收到「{{rvStatus}}」的通知</view>
+      </view>
+
+      <view class="content-card" wx:if="{{rvIntent.length}}">
+        <view class="card-title">求职意向</view>
+        <view class="para" wx:for="{{rvIntent}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="content-card" wx:if="{{rvCerts.length}}">
+        <view class="card-title">技能证书</view>
+        <view class="para" wx:for="{{rvCerts}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">个人介绍</view>
+        <view class="para" wx:if="{{rvIntro}}">{{rvIntro}}</view>
+        <view class="para" wx:else>（这位求职者还没填写个人介绍，可在「我的 - 个人介绍」补充）</view>
+      </view>
+
+      <!-- 立即沟通：直接进入与该求职者的会话 -->
+      <view class="chat-cta" bindtap="goChatApplicant">💬 立即沟通</view>
+    </block>
+
+    <!-- 人才完整简历页（招聘者查看推荐人才） -->
+    <block wx:if="{{type === 'talentResume'}}">
+      <view class="content-hero">
+        <image class="co-avatar" src="{{talent.avatar}}" mode="aspectFill" />
+        <view class="content-title">{{talent.name}} · {{talent.degree}}</view>
+        <view class="content-sub">{{talent.school}} · 匹配度 {{talent.match}}%</view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">基本信息</view>
+        <view class="para">{{talent.base}}</view>
+        <view class="para">专业：{{talent.major}}</view>
+        <view class="para">电话：{{talent.phone}} · 邮箱：{{talent.email}}</view>
+        <view class="para">求职意向：{{talent.expect}}</view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">技能清单</view>
+        <view class="rc-tags"><text class="rc-tag" wx:for="{{talent.skills}}" wx:key="*this">{{item}}</text></view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">技能证书</view>
+        <view class="para" wx:for="{{talent.certs}}" wx:key="*this">✅ {{item}}</view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">项目经历</view>
+        <view class="rc-proj" wx:for="{{talent.projects}}" wx:key="name">
+          <view class="rc-proj-name">{{item.name}}</view>
+          <view class="rc-proj-desc">{{item.desc}}</view>
+        </view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">个人介绍</view>
+        <view class="para">{{talent.intro}}</view>
+      </view>
+
+      <view class="content-card">
+        <view class="card-title">联系方式</view>
+        <view class="para">电话：{{talent.phone}}</view>
+        <view class="para">邮箱：{{talent.email}}</view>
+        <view class="para">求职意向：{{talent.expect}}</view>
+        <view class="hint-small">可在人才库将其状态推进到「邀约面试」，面试日程会同步生成。</view>
+      </view>
+
+      <!-- 立即沟通：直接进入与对方的聊天框 -->
+      <view class="chat-cta" bindtap="goChatTalent">💬 立即沟通</view>
+    </block>
+
+    <!-- 公司主页专用：公司介绍 + 在招岗位（可点进详情） -->
+    <block wx:if="{{type === 'company'}}">
+      <view class="content-card">
+        <view class="card-title">企业介绍</view>
+        <view class="para">{{companyIntro}}</view>
+        <view class="hint-small">以下岗位信息来自云数据库，可点开查看详情并投递。</view>
+      </view>
+      <view class="content-card">
+        <view class="card-title">在招岗位（{{companyJobs.length}}）</view>
+        <view class="job-mini" wx:for="{{companyJobs}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="mini-title">{{item.title}}</view>
+          <view class="mini-meta">{{item.meta}} · {{item.salary}}</view>
+          <view class="job-tags-mini">
+            <text class="tag-mini" wx:for="{{item.tags}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
+          </view>
+          <view class="mini-arrow">›</view>
+        </view>
+        <view class="empty" wx:if="{{companyJobs.length === 0}}">
+          <view>该企业暂无在招岗位</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 求职意向页专用：三组点选 -->
+    <view class="content-card" wx:if="{{type === 'intention'}}">
+      <view class="card-title">① 期望岗位（可多选）</view>
+      <view class="chip-row">
+        <view class="chip {{item.on ? 'chip-on' : ''}}" wx:for="{{intPosts}}" wx:key="v" bindtap="toggleIntPost" data-v="{{item.v}}">{{item.v}}</view>
+      </view>
+      <view class="card-title">② 期望城市（可多选）</view>
+      <view class="chip-row">
+        <view class="chip {{item.on ? 'chip-on' : ''}}" wx:for="{{intCities}}" wx:key="v" bindtap="toggleIntCity" data-v="{{item.v}}">{{item.v}}</view>
+      </view>
+      <view class="card-title">③ 求职类型（可多选）</view>
+      <view class="chip-row">
+        <view class="chip {{item.on ? 'chip-on' : ''}}" wx:for="{{intTypes}}" wx:key="v" bindtap="toggleIntType" data-v="{{item.v}}">{{item.v}}</view>
+      </view>
+      <view class="save-btn" bindtap="saveIntention">保存求职意向</view>
+      <view class="hint-small" wx:if="{{intSaved}}">✅ 已保存。重新进来会显示你上次选的，随时可改。</view>
+    </view>
+
+  </block>
+</view>

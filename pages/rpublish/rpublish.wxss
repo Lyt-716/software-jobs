@@ -1,0 +1,21 @@
+@import "../../recruiter.wxss";
+
+/* 发布页专属 */
+.rp-page { padding-bottom: 40rpx; }
+.rp-label { font-size: 27rpx; font-weight: 700; color: #2c3542; margin-bottom: 14rpx; }
+.rp-label:not(:first-child) { margin-top: 26rpx; }
+.rp-two { display: flex; gap: 14rpx; }
+.rp-two .r-input { flex: 1; }
+.rp-picker { color: #3c4c59; }
+.rp-area {
+  width: 100%; min-height: 220rpx; box-sizing: border-box;
+  background: #f6f9fc; border-radius: 14rpx;
+  padding: 20rpx 22rpx; font-size: 25rpx; line-height: 1.7;
+}
+.area-sm { min-height: 120rpx; }
+.rp-hint { font-size: 22rpx; color: #8a97a5; margin-top: 16rpx; line-height: 1.6; }
+.rp-cancel {
+  text-align: center; font-size: 26rpx; color: #8a97a5;
+  padding: 22rpx 0; margin-top: 4rpx;
+}
+.rp-foot { height: 40rpx; }

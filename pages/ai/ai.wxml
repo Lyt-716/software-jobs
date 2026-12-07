@@ -1,0 +1,51 @@
+<!-- pages/ai/ai.wxml —— 云帮帮 AI 助手 -->
+<view class="ai-page">
+
+  <!-- 顶部介绍 -->
+  <view class="ai-header">
+    <image class="ai-avatar" src="/images/cloud-buddy.png" mode="aspectFit" />
+    <view class="ai-headtext">
+      <view class="ai-name">小云豚</view>
+      <view class="ai-status">{{statusText}}</view>
+    </view>
+    <view class="ai-history-btn" bindtap="openHistory">历史对话</view>
+  </view>
+
+  <!-- 聊天消息区 -->
+  <scroll-view class="chat-area" scroll-y scroll-into-view="{{scrollTo}}" enhanced show-scrollbar="{{false}}">
+    <view class="msg {{item.role}}" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+      <text class="bubble">{{item.text}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷问题 -->
+  <scroll-view class="quick-bar" scroll-x>
+    <view class="quick-item" wx:for="{{quickQuestions}}" wx:key="*this" bindtap="askQuick" data-q="{{item}}">{{item}}</view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="input-bar">
+    <input class="chat-input" placeholder="和云朵聊聊你的求职困惑…" value="{{inputText}}" bindinput="onInput" bindconfirm="send" confirm-type="send" cursor-spacing="20" />
+    <view class="send-btn" bindtap="send">发送</view>
+  </view>
+
+  <!-- 历史对话记录面板 -->
+  <view class="history-mask" wx:if="{{historyOpen}}" bindtap="closeHistory">
+    <view class="history-panel" catchtap="noop">
+      <view class="history-title-row">
+        <view class="history-title">历史对话记录</view>
+        <view class="history-clear" bindtap="clearHistory">清空记录</view>
+      </view>
+      <scroll-view class="history-list" scroll-y>
+        <view wx:if="{{!historyList.length}}" class="history-empty">还没有历史对话，和小云豚聊过的话题都会存到这里</view>
+        <view class="history-item" wx:for="{{historyList}}" wx:key="id" bindtap="loadSession" data-id="{{item.id}}">
+          <view class="history-item-top">
+            <view class="history-item-title">{{item.title}}</view>
+            <view class="history-item-time">{{item.time}}</view>
+          </view>
+          <view class="history-item-preview">{{item.preview}}</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

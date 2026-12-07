@@ -1,0 +1,75 @@
+<!-- pages/mine/mine.wxml —— 我的（原创布局：浅色卡片风，不同于原版蓝色大图） -->
+<view class="page-wrap mine-page">
+
+  <!-- 个人信息：浅色卡片 + 圆形头像 -->
+  <view class="profile-card">
+    <image class="avatar" src="/images/avatar-me.png" mode="aspectFill" />
+    <view class="profile-info">
+      <view class="user-name">软件工程求职者</view>
+      <view class="user-tags">
+        <text class="utag">2027 届</text>
+        <text class="utag">开发 / 测试</text>
+      </view>
+    </view>
+    <view class="edit-btn" bindtap="goContent" data-type="intro">编辑 ✎</view>
+  </view>
+
+  <!-- 求职数据：横向卡片 -->
+  <view class="stat-card">
+    <view class="stat-item" bindtap="goList" data-type="applied">
+      <view class="stat-num">{{counts.applied}}</view>
+      <view class="stat-label">已投递</view>
+    </view>
+    <view class="stat-item" bindtap="goList" data-type="faved">
+      <view class="stat-num">{{counts.faved}}</view>
+      <view class="stat-label">已收藏</view>
+    </view>
+    <view class="stat-item" bindtap="goContent" data-type="interview">
+      <view class="stat-num">{{counts.interview}}</view>
+      <view class="stat-label">面试</view>
+    </view>
+    <view class="stat-item" bindtap="goList" data-type="viewed">
+      <view class="stat-num">{{counts.viewed}}</view>
+      <view class="stat-label">浏览</view>
+    </view>
+  </view>
+
+  <!-- 服务宫格 -->
+  <view class="grid-card">
+    <view class="grid-item" wx:for="{{grid}}" wx:key="type" bindtap="goContent" data-type="{{item.type}}">
+      <view class="grid-icon" style="background:{{item.bg}}"><image src="{{item.icon}}" mode="widthFix" /></view>
+      <view class="grid-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="list-card">
+    <view class="list-item" bindtap="goContent" data-type="setting">
+      <view class="list-left"><image class="list-dot" src="/images/ic-setting.png" mode="widthFix" />账号设置</view>
+      <view class="list-arrow">›</view>
+    </view>
+    <view class="list-item" bindtap="goContent" data-type="guide">
+      <view class="list-left"><image class="list-dot" src="/images/ic-book.png" mode="widthFix" />求职指南</view>
+      <view class="list-arrow">›</view>
+    </view>
+    <view class="list-item" bindtap="goContent" data-type="feedback">
+      <view class="list-left"><image class="list-dot" src="/images/ic-edit.png" mode="widthFix" />意见反馈</view>
+      <view class="list-arrow">›</view>
+    </view>
+    <view class="list-item" bindtap="goContent" data-type="about">
+      <view class="list-left"><image class="list-dot" src="/images/ic-info.png" mode="widthFix" />关于软工招聘</view>
+      <view class="list-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="clear-record" bindtap="clearRecords">清空测试数据（云端+本地）</view>
+
+  <view class="switch-role" bindtap="switchToRecruiter">
+    <view class="switch-icon">换</view>
+    <view class="switch-text">
+      <view class="switch-title">切换到招聘者</view>
+      <view class="switch-sub">发布职位、查看简历、邀约面试</view>
+    </view>
+    <view class="switch-arrow">›</view>
+  </view>
+</view>

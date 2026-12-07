@@ -1,0 +1,101 @@
+<!-- pages/messages/messages.wxml —— 消息 -->
+<view class="page-wrap msg-page">
+  <view class="msg-header">
+    <view class="msg-title">消息通知</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{curTab === '通知' ? 'active' : ''}}" bindtap="switchTab" data-tab="通知">
+      通知<text class="tab-dot" wx:if="{{noticeUnread > 0}}">{{noticeUnread}}</text>
+    </view>
+    <view class="tab {{curTab === '沟通' ? 'active' : ''}}" bindtap="switchTab" data-tab="沟通">沟通</view>
+    <view class="tab {{curTab === '面试' ? 'active' : ''}}" bindtap="switchTab" data-tab="面试">面试</view>
+    <view class="tab {{curTab === '系统' ? 'active' : ''}}" bindtap="switchTab" data-tab="系统">系统</view>
+  </view>
+
+  <!-- 通知 tab -->
+  <block wx:if="{{curTab === '通知'}}">
+    <view class="notice" wx:for="{{notices}}" wx:key="id" bindtap="openNotice" data-type="{{item.target}}" data-session="{{item.session}}">
+      <image class="notice-icon" src="{{item.icon === 'bell' ? '/images/ic-bell.png' : '/images/ic-check.png'}}" mode="widthFix" />
+      <view class="notice-body">
+        <view class="notice-title">
+          {{item.title}}
+          <text class="notice-new" wx:if="{{item.unread}}">新</text>
+        </view>
+        <view class="notice-desc">{{item.desc}}</view>
+        <view class="notice-time">{{item.time}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{notices.length === 0}}">
+      <image class="empty-icon" src="/images/ic-chat.png" mode="widthFix" />
+      <view>暂无消息通知</view>
+      <view class="hint" style="margin-top:12rpx">投递简历后，可以在这里查看进度</view>
+    </view>
+  </block>
+
+  <!-- 沟通 tab：投递过哪些公司就能聊哪些，会话动态生成 -->
+  <block wx:if="{{curTab === '沟通'}}">
+    <!-- 可左滑删除：滑出的删除键只把会话从列表移除，聊天记录仍保留在云端 -->
+    <view class="swipe-item" wx:for="{{chats}}" wx:key="id">
+      <view class="swipe-inner" style="transform: translateX({{item.offset || 0}}rpx);"
+            bindtouchstart="onSwipeStart" bindtouchmove="onSwipeMove" bindtouchend="onSwipeEnd"
+            data-index="{{index}}">
+        <view class="notice swipe-card" bindtap="openChat" data-name="{{item.name}}" data-session="{{item.session}}">
+          <image class="chat-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="notice-body">
+            <view class="notice-title">
+              {{item.name}}
+              <text class="chat-unread" wx:if="{{item.unread > 0}}">{{item.unread}}</text>
+            </view>
+            <view class="notice-desc">{{item.last}}</view>
+            <view class="notice-time">{{item.time}}</view>
+          </view>
+          <view class="notice-arrow">›</view>
+        </view>
+        <view class="swipe-del" catchtap="deleteChat" data-index="{{index}}">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{chats.length === 0}}">
+      <image class="empty-icon" src="/images/ic-chat.png" mode="widthFix" />
+      <view>还没有沟通会话</view>
+      <view class="hint" style="margin-top:12rpx">投递职位后，这里会出现和 HR 的沟通入口</view>
+    </view>
+  </block>
+
+  <!-- 面试 tab：来自真实投递状态 -->
+  <block wx:if="{{curTab === '面试'}}">
+    <view class="notice" wx:for="{{ivList}}" wx:key="id" bindtap="openInterview" data-session="{{item.session}}">
+      <image class="notice-icon" src="/images/ic-calendar.png" mode="widthFix" />
+      <view class="notice-body">
+        <view class="notice-title">{{item.title}}</view>
+        <view class="notice-desc">{{item.desc}}</view>
+        <view class="notice-time">{{item.time}}</view>
+      </view>
+      <view class="notice-arrow">›</view>
+    </view>
+    <view class="empty" wx:if="{{ivList.length === 0}}">
+      <image class="empty-icon" src="/images/ic-calendar.png" mode="widthFix" />
+      <view>暂无面试安排</view>
+      <view class="hint" style="margin-top:12rpx">HR 在人才库把状态推进到「邀约面试」后，这里会显示提醒</view>
+    </view>
+  </block>
+
+  <!-- 系统 tab -->
+  <block wx:if="{{curTab === '系统'}}">
+    <view class="notice">
+      <image class="notice-icon sys-icon" src="/images/ic-megaphone.png" mode="widthFix" />
+      <view class="notice-body">
+        <view class="notice-title">欢迎使用软工招聘</view>
+        <view class="notice-desc">你的求职记录保存在本机，可放心使用</view>
+        <view class="notice-time">系统消息</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 右下角可拖动悬浮云朵入口：云帮帮 -->
+  <view class="cloud-fab" style="left:{{fabX}}px;top:{{fabY}}px"
+        bindtouchstart="onCloudTouchStart" catchtouchmove="onCloudTouchMove" bindtouchend="onCloudTouchEnd">
+    <view class="cloud-bubble">{{bubbleText}}</view>
+    <image class="cloud-fab-img" src="/images/cloud-buddy.png" mode="aspectFit" />
+  </view>
+</view>

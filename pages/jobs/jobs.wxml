@@ -1,0 +1,55 @@
+<!-- pages/jobs/jobs.wxml —— 找职位 -->
+<view class="page-wrap jobs-page">
+
+  <view class="hero">
+    <view class="hero-title">找到你的下一份工作</view>
+    <view class="hero-sub">开发、测试、鸿蒙，软工人能投的都在这</view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <picker mode="selector" range="{{regions}}" bindchange="onRegionChange">
+      <view class="region">{{region}} ▾</view>
+    </picker>
+    <view class="divider"></view>
+    <view class="search-input-wrap">
+      <input class="search-input" placeholder="岗位 / 公司 / 技术栈" value="{{keyword}}" bindinput="onInput" bindconfirm="doSearch" confirm-type="search" />
+    </view>
+    <view class="clear" bindtap="clearFilter">清空</view>
+  </view>
+
+  <!-- 分类 tab -->
+  <view class="tabs">
+    <view class="tab {{category === '全部' ? 'active' : ''}}" bindtap="switchCategory" data-cat="全部">全部</view>
+    <view class="tab {{category === '实习岗位' ? 'active' : ''}}" bindtap="switchCategory" data-cat="实习岗位">实习</view>
+    <view class="tab {{category === '校园招聘' ? 'active' : ''}}" bindtap="switchCategory" data-cat="校园招聘">校招</view>
+    <view class="tab {{category === '社会招聘' ? 'active' : ''}}" bindtap="switchCategory" data-cat="社会招聘">社招</view>
+  </view>
+
+  <view class="result-bar">
+    <view class="result-count">{{filteredJobs.length}} 个岗位</view>
+    <view class="result-hint">在招状态以企业为准</view>
+  </view>
+
+  <!-- 职位列表 -->
+  <view class="job-card" wx:for="{{filteredJobs}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="job-top">
+      <view class="job-title">{{item.title}}</view>
+      <view class="salary">{{item.salary}}</view>
+    </view>
+    <view class="job-meta">{{item.location}} · {{item.degree}}</view>
+    <view class="job-tags">
+      <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+    <view class="job-bottom">
+      <view class="job-company">{{item.company}}</view>
+      <view class="clue">{{item.category}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{filteredJobs.length === 0}}">
+    <image class="empty-icon" src="/images/ic-search.png" mode="widthFix" />
+    <view>没有匹配的岗位</view>
+    <view class="hint" style="margin-top:12rpx">换个关键词或清空筛选试试</view>
+  </view>
+</view>

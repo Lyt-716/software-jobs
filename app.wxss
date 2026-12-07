@@ -1,0 +1,83 @@
+/* app.wxss —— 全局样式 */
+
+page {
+  --primary: #ccffff;
+  --primary-ink: #256e78;
+  --primary-soft: #e6fbfb;
+  --secondary: #b89a00;
+  --accent: #b89a00;
+  --accent-soft: #f7f0dd;
+  --accent-deep: #b89a00;
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #24313d;
+  --text-sub: #8a97a5;
+  --line: #eef1f5;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  box-sizing: border-box;
+}
+
+/* 通用白色卡片 —— 详情页等复用 */
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(30, 60, 100, 0.04);
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-sub {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  margin-top: 6rpx;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #5f7183;
+  background: #edf2f8;
+  border-radius: 8rpx;
+  padding: 8rpx 18rpx;
+  margin: 6rpx 12rpx 6rpx 0;
+}
+
+.salary {
+  color: var(--accent-deep);
+  font-weight: 700;
+  font-size: 28rpx;
+}
+
+.hint {
+  font-size: 22rpx;
+  color: var(--text-sub);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: var(--text-sub);
+}
+
+.empty .empty-icon {
+  width: 120rpx; height: 120rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.55;
+}

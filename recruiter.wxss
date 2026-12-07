@@ -1,0 +1,241 @@
+/* 招聘者模式公共样式：主色 #CCFFFF（浅蓝），副色 #B89A00（与薪资同色） */
+.r-page {
+  min-height: 100vh;
+  background: #f8fbff;
+  padding-bottom: 160rpx;
+  --rmain: #ccffff;
+  --rsub: #b89a00;
+  --rink: #b89a00;
+}
+.r-head {
+  background: var(--rmain);
+  padding: 36rpx 28rpx 30rpx;
+  border-radius: 0 0 36rpx 36rpx;
+}
+.r-brand { font-size: 38rpx; font-weight: 700; color: #1f5a66; }
+.r-subtitle { font-size: 23rpx; color: #4d818b; margin-top: 8rpx; }
+.r-section { margin: 28rpx 24rpx 0; }
+.r-card {
+  background: #ffffff; border-radius: 20rpx; padding: 26rpx;
+  box-shadow: 0 4rpx 18rpx rgba(60, 50, 110, 0.05);
+}
+.r-stats { display: flex; gap: 16rpx; margin: 24rpx 24rpx 0; }
+.r-stat { flex: 1; text-align: center; background: #ffffff; border-radius: 18rpx; padding: 24rpx 6rpx; }
+.r-stat-tap { background: #f7f0dd; }
+.r-stat-num { font-size: 40rpx; font-weight: 700; color: #b89a00; }
+.r-stat-label { font-size: 21rpx; color: #8a97a5; margin-top: 6rpx; }
+.r-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22rpx 0; border-bottom: 1rpx solid #eef1f5;
+}
+.r-row:last-child { border-bottom: none; }
+.r-row.col { flex-direction: column; align-items: stretch; }
+.r-row-main { display: flex; align-items: center; justify-content: space-between; }
+.r-row-actions { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.r-tag {
+  display: inline-block; font-size: 20rpx; font-weight: 600; color: #ffffff;
+  background: var(--rsub); border-radius: 8rpx; padding: 6rpx 14rpx;
+}
+.r-btn {
+  text-align: center; font-size: 26rpx; font-weight: 700;
+  background: var(--rsub); color: #ffffff;
+  border-radius: 36rpx; padding: 18rpx 28rpx;
+}
+.r-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; background: #ffffff;
+  border-top: 1rpx solid #eef1f5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.r-nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 14rpx 0 10rpx; font-size: 20rpx; color: #98a2ae;
+}
+.r-nav-item image { width: 44rpx; height: 44rpx; margin-bottom: 6rpx; }
+.r-nav-item.on { color: #b89a00; font-weight: 700; }
+
+/* 通用文字与头像 */
+.r-title { font-size: 28rpx; font-weight: 600; color: #2c3542; }
+.r-title.big { font-size: 32rpx; font-weight: 700; margin-bottom: 6rpx; }
+.r-desc { font-size: 22rpx; color: #8a97a5; margin-top: 6rpx; }
+.r-avatar { width: 64rpx; height: 64rpx; border-radius: 50%; margin-right: 18rpx; flex-shrink: 0; }
+.r-avatar.big { width: 96rpx; height: 96rpx; }
+.r-person-info { flex: 1; min-width: 0; }
+.r-person-top { display: flex; align-items: center; }
+.r-person { padding: 22rpx 0; border-bottom: 1rpx solid #eef1f5; }
+.r-person:last-child { border-bottom: none; }
+.skill-line { margin-top: 14rpx; }
+
+/* 职位卡片 */
+.r-job { padding: 22rpx 0; border-bottom: 1rpx solid #eef1f5; }
+.r-job:last-child { border-bottom: none; }
+.r-job-top { display: flex; justify-content: space-between; align-items: center; }
+.r-job-actions { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.r-mini {
+  font-size: 22rpx; color: #ffffff; background: var(--rsub);
+  border-radius: 30rpx; padding: 12rpx 26rpx;
+}
+.r-mini.solid { background: #b89a00; color: #ffffff; }
+.r-input {
+  background: #f6f9fc; border-radius: 14rpx;
+  padding: 20rpx 22rpx; font-size: 25rpx; margin-bottom: 16rpx;
+}
+.r-btn.publish { margin-top: 8rpx; background: #b89a00; color: #ffffff; }
+
+/* 切回求职者 */
+.switch-back {
+  display: flex; align-items: center; gap: 18rpx;
+  background: #f7f0dd; border-radius: 20rpx; padding: 24rpx 26rpx;
+}
+.switch-back-icon {
+  width: 68rpx; height: 68rpx; border-radius: 18rpx; background: #ffffff;
+  color: #a87c00; font-size: 28rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.switch-back-title { font-size: 28rpx; font-weight: 700; color: #6b5300; }
+.switch-back .r-tag { margin-left: auto; }
+
+/* 发布表单：岗位类别选择 */
+.r-cat-row { display: flex; gap: 14rpx; margin-bottom: 18rpx; flex-wrap: wrap; }
+.r-cat {
+  font-size: 24rpx; color: #555; background: #f2f5f9;
+  border: 2rpx solid transparent; border-radius: 30rpx; padding: 12rpx 26rpx;
+}
+.r-cat-on { color: #7a6300; background: #f7f0dd; border-color: #b89a00; font-weight: 700; }
+
+/* 投递状态进度标签（招聘者人才库，点一下改状态） */
+.status-chip {
+  display: inline-block; margin-top: 12rpx;
+  font-size: 22rpx; font-weight: 700;
+  padding: 8rpx 20rpx; border-radius: 24rpx;
+  background: #eef2f7; color: #5b6b7c;
+}
+.status-chip:active { opacity: 0.7; }
+.status-0 { background: #eef2f7; color: #5b6b7c; }        /* 已投递：灰 */
+.status-1 { background: #e6fbfb; color: #1f7a86; }        /* 已被查看：青 */
+.status-2 { background: #f7f0dd; color: #8a6f00; }        /* 邀约面试：黄 */
+.status-3 { background: #e6f5ea; color: #227a3d; }        /* 已录用：绿 */
+.status-4 { background: #fdecec; color: #b23b3b; }        /* 不合适：红 */
+
+/* 招聘者导航「消息」角标 */
+.r-nav-badge-wrap { position: relative; display: inline-block; }
+.r-nav-badge {
+  position: absolute; top: -8rpx; right: -22rpx;
+  min-width: 28rpx; height: 28rpx; line-height: 28rpx;
+  padding: 0 7rpx; box-sizing: border-box;
+  background: #ff4d4f; color: #ffffff;
+  font-size: 18rpx; font-weight: 700; text-align: center;
+  border-radius: 14rpx;
+}
+
+/* 招聘者消息列表：头像右上角未读数 */
+.r-avatar-wrap { position: relative; flex-shrink: 0; }
+.r-dot {
+  position: absolute; top: -6rpx; right: 8rpx;
+  min-width: 28rpx; height: 28rpx; line-height: 28rpx;
+  padding: 0 7rpx; box-sizing: border-box;
+  background: #ff4d4f; color: #ffffff;
+  font-size: 18rpx; font-weight: 700; text-align: center;
+  border-radius: 14rpx;
+}
+
+/* ===== 招聘者沟通列表：左滑删除 ===== */
+.r-swipe-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14rpx;
+}
+.r-swipe-inner {
+  position: relative;
+  transition: transform 0.22s ease;
+  will-change: transform;
+}
+.r-swipe-inner .r-row { position: relative; z-index: 2; background: #ffffff; }
+.r-swipe-del {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 150rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: #e85d5d; color: #ffffff;
+  font-size: 28rpx; font-weight: 600;
+  z-index: 1;
+}
+/* 公司名做成小标签，塞在名字后面，别用「·」硬拼 */
+.r-tag {
+  display: inline-block;
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  font-size: 20rpx;
+  font-weight: 400;
+  color: #7a8899;
+  background: #f1f4f8;
+  border-radius: 8rpx;
+  vertical-align: middle;
+}
+
+/* ===== 人才库「收到的简历」信息卡片 ===== */
+.rc-card {
+  margin: 0 24rpx 22rpx;
+  padding: 26rpx 24rpx 18rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 14rpx rgba(30, 60, 100, 0.05);
+}
+.rc-head { display: flex; align-items: center; }
+.rc-ava {
+  width: 84rpx; height: 84rpx; border-radius: 50%;
+  margin-right: 18rpx; flex-shrink: 0; background: #eef3f9;
+}
+.rc-head-main { flex: 1; min-width: 0; }
+.rc-name-row { display: flex; align-items: baseline; }
+.rc-name { font-size: 30rpx; font-weight: 700; color: #1e2a38; }
+.rc-meta { font-size: 21rpx; color: #8a97a5; margin-left: 12rpx; }
+.rc-sub {
+  font-size: 23rpx; color: #5f7183; margin-top: 6rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rc-open { font-size: 22rpx; color: #b89a00; flex-shrink: 0; margin-left: 10rpx; }
+
+/* 投递那一行：岗位 + 公司 + 时间 */
+.rc-apply {
+  display: flex; align-items: center; flex-wrap: wrap;
+  margin-top: 16rpx; padding-bottom: 14rpx;
+  border-bottom: 1rpx solid #f0f3f7;
+}
+.rc-job { font-size: 24rpx; font-weight: 600; color: #33465c; }
+.rc-co {
+  font-size: 20rpx; color: #7a8899; background: #f2f5f9;
+  border-radius: 6rpx; padding: 2rpx 10rpx; margin-left: 10rpx;
+}
+.rc-when { font-size: 20rpx; color: #a3aebc; margin-left: auto; }
+
+/* 键值行：求职意向 / 项目 */
+.rc-line { display: flex; margin-top: 12rpx; }
+.rc-k {
+  font-size: 21rpx; color: #98a4b2;
+  width: 108rpx; flex-shrink: 0;
+}
+.rc-v { font-size: 23rpx; color: #33465c; flex: 1; line-height: 1.6; }
+
+/* 技能标签 */
+.rc-skills { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 14rpx; }
+.rc-skill {
+  font-size: 21rpx; color: #4a627a; background: #eef4fb;
+  border-radius: 8rpx; padding: 6rpx 14rpx;
+}
+
+/* 证书 */
+.rc-certs { display: flex; flex-wrap: wrap; gap: 8rpx 16rpx; margin-top: 12rpx; }
+.rc-cert { font-size: 20rpx; color: #6b8a5e; }
+
+/* 底部操作区 */
+.rc-actions {
+  display: flex; align-items: center;
+  margin-top: 20rpx; padding-top: 16rpx;
+  border-top: 1rpx solid #f0f3f7;
+}
+.rc-spacer { flex: 1; }
+.rc-actions .r-mini { margin-left: 12rpx; }
+
+/* 清空数据这类危险操作，文字标红 */
+.r-row .danger { color: #e85d5d; }

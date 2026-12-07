@@ -1,0 +1,57 @@
+<!-- 发布职位（独立页面，详细表单） -->
+<view class="r-page rp-page">
+  <view class="r-head">
+    <view class="r-brand">发布新职位</view>
+    <view class="r-subtitle">信息越完整，收到的简历越对口</view>
+  </view>
+
+  <!-- 岗位类别 -->
+  <view class="r-section">
+    <view class="r-card">
+      <view class="rp-label">① 岗位类别</view>
+      <view class="r-cat-row">
+        <view class="r-cat {{form.category === item ? 'r-cat-on' : ''}}" wx:for="{{cats}}" wx:key="*this" bindtap="pickCat" data-v="{{item}}">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="r-section">
+    <view class="r-card">
+      <view class="rp-label">② 基本信息</view>
+      <input class="r-input" placeholder="公司名称，如：星河科技" value="{{form.company}}" bindinput="onInput" data-key="company" />
+      <input class="r-input" placeholder="职位名称，如：功能测试工程师" value="{{form.title}}" bindinput="onInput" data-key="title" />
+      <view class="rp-two">
+        <input class="r-input" placeholder="薪资，如 6-10K/月" value="{{form.salary}}" bindinput="onInput" data-key="salary" />
+        <picker mode="selector" range="{{cities}}" bindchange="onCity">
+          <view class="r-input rp-picker">{{form.city || '选择城市 ▾'}}</view>
+        </picker>
+      </view>
+      <view class="rp-two">
+        <picker mode="selector" range="{{degrees}}" bindchange="onDegree">
+          <view class="r-input rp-picker">{{form.degree || '选择学历 ▾'}}</view>
+        </picker>
+        <input class="r-input" placeholder="技能关键词，空格分开" value="{{form.skill}}" bindinput="onInput" data-key="skill" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 详细描述 -->
+  <view class="r-section">
+    <view class="r-card">
+      <view class="rp-label">③ 职位亮点（选填）</view>
+      <textarea class="rp-area area-sm" placeholder="一句话吸引求职者，如：导师带教，转正机会多" value="{{form.intro}}" bindinput="onInput" data-key="intro" maxlength="-1" />
+      <view class="rp-label">④ 工作职责</view>
+      <textarea class="rp-area" placeholder="一行一条职责，如：&#10;负责功能测试用例设计与执行&#10;跟踪缺陷全生命周期" value="{{form.responsibility}}" bindinput="onInput" data-key="responsibility" maxlength="-1" />
+      <view class="rp-label">⑤ 任职要求</view>
+      <textarea class="rp-area" placeholder="一行一条要求，如：&#10;软件工程相关专业&#10;了解等价类、边界值用例设计" value="{{form.requirement}}" bindinput="onInput" data-key="requirement" maxlength="-1" />
+      <view class="rp-hint">💡 职责和要求建议各写 3-6 条，一行一条，求职者能看到完整的岗位详情</view>
+    </view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-btn publish" bindtap="publish">确认发布</view>
+    <view class="rp-cancel" bindtap="goBack">返回职位管理</view>
+  </view>
+  <view class="rp-foot"></view>
+</view>

@@ -1,0 +1,89 @@
+<view class="r-page">
+  <view class="r-head">
+    <view class="r-brand">人才库</view>
+    <view class="r-subtitle">按匹配度为你推荐 · 共 {{talents.length}} 位候选人</view>
+  </view>
+
+  <view class="r-section" wx:if="{{apps.length}}">
+    <view class="r-card">
+      <view class="r-title big">收到的简历（{{apps.length}}）</view>
+      <view class="hint-small" style="padding:0 24rpx 12rpx;color:#8a97a5;font-size:22rpx;">点状态可推进进度：已投递 → 已被查看 → 邀约面试 → 已录用</view>
+
+      <!-- 每张卡片直接摊开求职者的关键信息：姓名/学校/技能/求职意向/项目
+           招聘者不用点进去就能判断"合不合胃口"，觉得合适再点开看全文（用户明确要求） -->
+      <view class="rc-card" wx:for="{{apps}}" wx:key="_id">
+        <view class="rc-head" bindtap="viewApp" data-index="{{index}}">
+          <image class="rc-ava" src="/images/avatar-me.png" mode="aspectFill" />
+          <view class="rc-head-main">
+            <view class="rc-name-row">
+              <text class="rc-name">{{item.resume.name || '林晓'}}</text>
+              <text class="rc-meta">{{item.resume.base || '本科在读'}}</text>
+            </view>
+            <view class="rc-sub">{{item.resume.school || '—'}} · {{item.resume.major || '—'}}</view>
+          </view>
+          <view class="rc-open">查看全文 ›</view>
+        </view>
+
+        <!-- 投的哪个岗、什么时候投的 -->
+        <view class="rc-apply">
+          <text class="rc-job">{{item.title}}</text>
+          <text class="rc-co">{{item.company}}</text>
+          <text class="rc-when">{{item.timeStr}}</text>
+        </view>
+
+        <!-- 求职意向：招聘者最想看的一行 -->
+        <view class="rc-line" wx:if="{{item.resume.expect}}">
+          <text class="rc-k">求职意向</text>
+          <text class="rc-v">{{item.resume.expect}}</text>
+        </view>
+
+        <!-- 技能：标签形式，一眼扫完 -->
+        <view class="rc-skills" wx:if="{{item.resume.skills.length}}">
+          <text class="rc-skill" wx:for="{{item.resume.skills}}" wx:for-item="sk" wx:key="*this">{{sk}}</text>
+        </view>
+
+        <!-- 项目亮点一句话 -->
+        <view class="rc-line" wx:if="{{item.resume.highlight}}">
+          <text class="rc-k">项目</text>
+          <text class="rc-v">{{item.resume.highlight}}</text>
+        </view>
+
+        <!-- 证书：只显示已通过的 -->
+        <view class="rc-certs" wx:if="{{item.resume.certs.length}}">
+          <text class="rc-cert" wx:for="{{item.resume.certs}}" wx:for-item="ct" wx:key="*this">✓ {{ct}}</text>
+        </view>
+
+        <!-- 卡片底部操作区：状态推进 + 立即沟通，都停在这一屏 -->
+        <view class="rc-actions">
+          <view class="status-chip status-{{item.statusIdx}}" catchtap="changeStatus" data-index="{{index}}">{{item.status}} ›</view>
+          <view class="rc-spacer"></view>
+          <view class="r-mini" catchtap="chatWithApp" data-index="{{index}}">💬 立即沟通</view>
+          <view class="r-mini solid" catchtap="viewApp" data-index="{{index}}">查看详情</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <view class="r-title big">推荐人才</view>
+      <view class="r-person" wx:for="{{talents}}" wx:key="name">
+        <view class="r-person-top">
+          <image class="r-avatar big" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="r-person-info">
+            <view class="r-title">{{item.name}} · {{item.degree}}</view>
+            <view class="r-desc">{{item.school}}</view>
+          </view>
+          <view class="r-tag">{{item.match}}%</view>
+        </view>
+        <view class="r-desc skill-line">技能：{{item.skill}}</view>
+        <view class="r-job-actions">
+          <view class="r-mini" catchtap="chatWith" data-name="{{item.name}}">💬 立即沟通</view>
+          <view class="r-mini" catchtap="viewResume" data-index="{{index}}">查看简历</view>
+          <view class="r-mini solid" catchtap="invite" data-index="{{index}}">邀约面试</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+<include src="../../pages/rnav.wxml" />

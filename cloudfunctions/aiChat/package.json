@@ -1,0 +1,7 @@
+{
+  "name": "aiChat",
+  "version": "1.0.0",
+  "description": "云帮帮 - DeepSeek AI 对话云函数（零依赖，无需安装任何包）",
+  "main": "index.js",
+  "dependencies": {}
+}

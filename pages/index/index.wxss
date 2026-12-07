@@ -1,0 +1,112 @@
+/* pages/index/index.wxss —— 首页（职位流风格） */
+
+.home-page { padding-bottom: 60rpx; }
+
+/* 顶部深蓝区：品牌 + 搜索 + 分类 tab */
+.top-head {
+  background: var(--primary);
+  padding: 30rpx 28rpx 0;
+  border-radius: 0 0 36rpx 36rpx;
+}
+.brand-row { display: flex; align-items: baseline; gap: 16rpx; }
+.brand { font-size: 40rpx; font-weight: 700; color: #1f5a66; letter-spacing: 2rpx; }
+.brand-tip { font-size: 22rpx; color: #4d818b; }
+
+.search-pill {
+  margin-top: 24rpx;
+  background: #ffffff;
+  border: 2rpx solid #bfe9e9;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+}
+.pill-icon { width: 32rpx; height: 32rpx; margin-right: 14rpx; }
+.pill-text { font-size: 26rpx; color: #9aa7b4; }
+
+.tab-row { display: flex; gap: 44rpx; margin-top: 26rpx; }
+.head-tab {
+  font-size: 28rpx;
+  color: #5c8b94;
+  padding-bottom: 16rpx;
+  border-bottom: 6rpx solid transparent;
+}
+.head-tab-on {
+  color: #1f5a66;
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+/* 轮播图 */
+.banner-swiper {
+  width: 690rpx;
+  height: 240rpx;
+  margin: 24rpx auto 0;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+.banner-img { width: 100%; height: 100%; display: block; }
+
+/* 城市 / 快捷入口横滑条 */
+.city-bar {
+  white-space: nowrap;
+  padding: 20rpx 24rpx 6rpx;
+  box-sizing: border-box;
+  width: 100%;
+}
+.city-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #5f7183;
+  background: #edf2f8;
+  border-radius: 30rpx;
+  padding: 10rpx 26rpx;
+  margin-right: 16rpx;
+}
+.city-chip-on { background: var(--accent); color: #ffffff; font-weight: 700; }
+.quick-link { background: #e6f1fb; color: #1f5a66; }
+.chip-icon { width: 28rpx; height: 28rpx; margin-right: 8rpx; }
+
+.count-line {
+  font-size: 22rpx;
+  color: var(--text-sub);
+  padding: 10rpx 30rpx 4rpx;
+}
+
+/* 职位卡片流 */
+.job-flow { padding: 8rpx 24rpx 0; }
+.job-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(30, 60, 100, 0.05);
+}
+.job-top { display: flex; justify-content: space-between; align-items: baseline; }
+.job-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+  margin-right: 16rpx;
+}
+.job-salary { font-size: 30rpx; font-weight: 700; color: var(--accent-deep); }
+.job-meta { font-size: 24rpx; color: var(--text-sub); margin-top: 10rpx; }
+.job-tags { margin-top: 16rpx; display: flex; flex-wrap: wrap; }
+.job-tag {
+  font-size: 22rpx;
+  color: #1f5a66;
+  background: #e6f1fb;
+  border-radius: 8rpx;
+  padding: 6rpx 16rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.more-line {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--primary-ink);
+  padding: 20rpx 0 10rpx;
+}

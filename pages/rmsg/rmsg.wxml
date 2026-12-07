@@ -1,0 +1,37 @@
+<view class="r-page">
+  <view class="r-head">
+    <view class="r-brand">沟通消息</view>
+    <view class="r-subtitle">候选人沟通与面试邀约</view>
+  </view>
+
+  <view class="r-section">
+    <view class="r-card">
+      <!-- 可左滑删除：只从列表移除，聊天记录仍在云端 -->
+      <view class="r-swipe-item" wx:for="{{chats}}" wx:key="session">
+        <view class="r-swipe-inner" style="transform: translateX({{item.offset || 0}}rpx);"
+              bindtouchstart="onSwipeStart" bindtouchmove="onSwipeMove" bindtouchend="onSwipeEnd"
+              data-index="{{index}}">
+          <view class="r-row" bindtap="openChat" data-name="{{item.name}}" data-session="{{item.session || ''}}">
+            <view class="r-avatar-wrap">
+              <image class="r-avatar" src="{{item.avatar}}" mode="aspectFill" />
+              <text class="r-dot" wx:if="{{item.unread > 0}}">{{item.unread > 99 ? '99+' : item.unread}}</text>
+            </view>
+            <view class="r-person-info">
+              <view class="r-title">{{item.name}}<text class="r-tag" wx:if="{{item.company}}">{{item.company}}</text></view>
+              <view class="r-desc">{{item.last}}</view>
+            </view>
+            <view class="r-desc">{{item.time}}</view>
+          </view>
+          <view class="r-swipe-del" catchtap="deleteChat" data-index="{{index}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{chats.length === 0}}">
+    <image class="empty-icon" src="/images/ic-chat.png" mode="widthFix" />
+    <view>还没有人给你发消息</view>
+    <view class="hint" style="margin-top:12rpx">求职者投递简历或主动沟通后，会话会出现在这里</view>
+  </view>
+</view>
+<include src="../../pages/rnav.wxml" />

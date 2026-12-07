@@ -1,0 +1,26 @@
+<!-- 招聘者共用底部导航（用 include 引入，页面 JS 需挂 goRPage） -->
+<view class="r-nav">
+  <view class="r-nav-item {{active === 'home' ? 'on' : ''}}" bindtap="goRPage" data-page="home">
+    <image src="{{active === 'home' ? '/images/rnav-tab-home.png' : '/images/tab-home.png'}}" mode="aspectFit" />
+    <text>工作台</text>
+  </view>
+  <view class="r-nav-item {{active === 'jobs' ? 'on' : ''}}" bindtap="goRPage" data-page="jobs">
+    <image src="{{active === 'jobs' ? '/images/rnav-tab-jobs.png' : '/images/tab-jobs.png'}}" mode="aspectFit" />
+    <text>职位</text>
+  </view>
+  <view class="r-nav-item {{active === 'talent' ? 'on' : ''}}" bindtap="goRPage" data-page="talent">
+    <image src="{{active === 'talent' ? '/images/rnav-tab-skills.png' : '/images/tab-skills.png'}}" mode="aspectFit" />
+    <text>人才</text>
+  </view>
+  <view class="r-nav-item {{active === 'msg' ? 'on' : ''}}" bindtap="goRPage" data-page="msg">
+    <view class="r-nav-badge-wrap">
+      <image src="{{active === 'msg' ? '/images/rnav-tab-msg.png' : '/images/tab-msg.png'}}" mode="aspectFit" />
+      <text class="r-nav-badge" wx:if="{{rUnread > 0}}">{{rUnread > 99 ? '99+' : rUnread}}</text>
+    </view>
+    <text>消息</text>
+  </view>
+  <view class="r-nav-item {{active === 'mine' ? 'on' : ''}}" bindtap="goRPage" data-page="mine">
+    <image src="{{active === 'mine' ? '/images/rnav-tab-mine.png' : '/images/tab-mine.png'}}" mode="aspectFit" />
+    <text>我的</text>
+  </view>
+</view>

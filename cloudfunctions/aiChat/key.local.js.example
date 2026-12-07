@@ -1,0 +1,5 @@
+// 复制本文件为 key.local.js，填入真实密钥
+// key.local.js 已被 .gitignore 忽略，不会上传
+module.exports = {
+  apiKey: 'sk-在这里填你自己的密钥'
+}

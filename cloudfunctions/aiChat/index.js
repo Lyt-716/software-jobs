@@ -3,8 +3,15 @@
 // 因此在开发者工具上传、或在云开发控制台在线粘贴，都能直接运行。
 // 密钥写在云端，小程序前端看不到，安全。
 
-// ===== 在这里填入你的 API Key（这是云端文件，前端无法读取）=====
-const API_KEY = 'sk-d6883d01bf54407fb34690bd30309215'
+// ===== 密钥来源（二选一，优先读环境变量）=====
+// 云开发控制台 → 云函数 aiChat → 配置 → 环境变量，添加 DEEPSEEK_API_KEY
+// 或者：复制 aiChat/key.local.js.example 为 key.local.js 填入（已 gitignore）
+let API_KEY = process.env.DEEPSEEK_API_KEY || ''
+try {
+  if (!API_KEY) API_KEY = require('./key.local.js').apiKey || ''
+} catch (e) {
+  // 没有本地密钥文件时保持为空，调用会返回"未配置密钥"提示
+}
 // 依次尝试：哪个模型名可用就用哪个（deepseek-flash 是她实测过的，deepseek-chat 是官方标准名）
 const MODELS = ['deepseek-flash', 'deepseek-chat']
 // ================================================================
@@ -45,6 +52,11 @@ exports.main = async function (event, context) {
 
   if (!userText) {
     return { success: false, reply: '你好像还没说话呀～' }
+  }
+
+  // 密钥未配置时提前返回，避免重复请求
+  if (!API_KEY) {
+    return { success: false, reply: '云函数还没配置 API Key，请在云开发控制台设置环境变量 DEEPSEEK_API_KEY。' }
   }
 
   // 构造对话消息：系统人设 + 历史 + 当前问题
